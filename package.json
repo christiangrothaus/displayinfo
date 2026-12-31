@@ -1,6 +1,6 @@
 {
   "name": "@christiangrothaus/displayinfo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Display state that Electron doesn't expose, such as HDR luminance, as a native Node addon for Windows.",
   "license": "MIT",
@@ -10,8 +10,8 @@
   },
   "main": "build/Release/displayinfo.node",
   "types": "index.d.ts",
-  "gypfile": false,
   "scripts": {
+    "install": "node -e 0",
     "build": "node-gyp rebuild",
     "test": "node test.js"
   }

@@ -7,12 +7,12 @@ A native Node addon for Windows that reads display state Electron doesn't expose
 It is installed from the tarball of a git tag; it isn't on npm.
 
 ```sh
-npm install https://github.com/christiangrothaus/displayinfo/archive/refs/tags/v1.0.0.tar.gz
+npm install https://github.com/christiangrothaus/displayinfo/archive/refs/tags/v1.0.1.tar.gz
 ```
 
 npm 12 and later block dependencies from a URL by default. Allow them for your own dependencies with `allow-remote=root` in your project's `.npmrc`.
 
-The package ships C++ source and has no install script, so installing it may not compile anything. In an Electron app, Electron Forge or `@electron/rebuild` compiles it for Electron's ABI. For plain Node, run `npm explore @christiangrothaus/displayinfo -- npm run build`. Compiling needs Visual Studio's C++ build tools and Python.
+The package ships C++ source, and installing it doesn't compile anything. npm 12 warns that it blocked the install script, which is harmless: the script does nothing. In an Electron app, Electron Forge or `@electron/rebuild` compiles it for Electron's ABI. For plain Node, run `npm explore @christiangrothaus/displayinfo -- npm run build`. Compiling needs Visual Studio's C++ build tools and Python.
 
 ## Use
 

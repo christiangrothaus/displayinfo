@@ -31,7 +31,7 @@ Each takes a native window handle in a `Buffer` and looks at the monitor that wi
 
 - `npm run build` (`node-gyp rebuild`) writes `build/Release/displayinfo.node` for Node's ABI and `npm test` checks that it loads. Apps build it for their own ABI, for example through Electron Forge.
 - Keep the binary's name (`target_name` in `binding.gyp`), because apps find crashes in it by `displayinfo.node`. A crash offset only resolves against `build/Release/displayinfo.pdb` of the same build.
-- There is no `install` script, and `gypfile: false` keeps npm from adding one. An install script would compile for Node, which Electron apps can't use, and npm 12 would block it until the app allows the exact tarball URL.
+- The `install` script does nothing on purpose. Without one, npm compiles any package with a `binding.gyp` on install, for Node, which Electron apps can't use and which fails when the app has an older `node-gyp`. `gypfile: false` doesn't prevent that, because npm ignores it when it installs from a lockfile.
 - `index.d.ts` holds the types. Update it, the README and `test.js` when the exports change.
 - To try a change in an app before releasing it, run `npm link <path to this folder>` there and `npm run build` here after each change. The rebuild also makes Electron Forge compile the addon for Electron again, which it otherwise skips.
 - To release: bump `version` in `package.json` (major when an app has to change something), commit, tag the commit `vX.Y.Z`, and push both. Never move a published tag: apps lock the tarball's checksum. Apps then install `https://github.com/christiangrothaus/displayinfo/archive/refs/tags/vX.Y.Z.tar.gz`.
